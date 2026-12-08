@@ -1,0 +1,435 @@
+/* ==========================================================================
+   PLATFORM-WIDE RESPONSIVE OPTIMIZATION SYSTEM
+   Comprehensive responsive breakpoints, layout stability, zero-overflow,
+   and touch-friendly touchpoints across mobile, tablet, laptop, and ultrawide.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL OVERFLOW & LAYOUT INTEGRITY
+   -------------------------------------------------------------------------- */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Ensure images and media never overflow their containers */
+img, svg, canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. TOPBAR & SHARED NAVIGATION RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .topbar-inner {
+    padding: 0 20px !important;
+    gap: 12px;
+  }
+  .portal-title strong {
+    font-size: 16px !important;
+  }
+  .portal-title span {
+    font-size: 9.5px !important;
+  }
+  .account-menu {
+    gap: 10px !important;
+  }
+}
+
+/* Below this the menu items no longer fit side by side, so the menu button takes over. */
+@media (max-width: 960px) {
+  .student-mobile-menu-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .topbar-inner {
+    height: 64px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  /* Mobile Slide-down / Dropdown Navigation */
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav.mobile-open {
+    display: block !important;
+    position: absolute !important;
+    top: 64px !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    background: #ffffff !important;
+    border-bottom: 2px solid #d97706 !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15) !important;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .nav-inner {
+    flex-direction: column !important;
+    height: auto !important;
+    padding: 12px 16px !important;
+    gap: 6px !important;
+    align-items: stretch !important;
+    overflow-x: visible !important;
+  }
+
+  .nav-item-btn {
+    height: 48px !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 0 14px !important;
+    border-radius: 8px !important;
+    border-bottom: none !important;
+    font-size: 14px !important;
+  }
+
+  .nav-item-btn.active {
+    background: #fffbeb !important;
+    color: #b45309 !important;
+  }
+
+  .nav-item-btn::after {
+    display: none !important;
+  }
+}
+
+/* Small laptops and landscape tablets: the same menu bar, a little closer together. */
+@media (min-width: 961px) and (max-width: 1080px) {
+  .nav-inner {
+    gap: 2px !important;
+    padding: 0 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .portal-title {
+    display: none !important;
+  }
+
+  .account-user-badge .account-info-text {
+    display: none !important;
+  }
+
+  .account-user-badge {
+    padding: 6px !important;
+  }
+
+  .signout-button span {
+    display: none !important;
+  }
+
+  .signout-button {
+    padding: 8px !important;
+    min-width: 36px;
+    justify-content: center;
+  }
+
+  .portal-breadcrumb-ribbon {
+    padding: 8px 16px !important;
+  }
+
+  .content {
+    padding: 16px !important;
+    width: 100% !important;
+  }
+
+  footer {
+    padding: 10px 14px !important;
+    min-height: auto !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+    text-align: center !important;
+  }
+
+  footer span:last-child {
+    justify-self: center !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. ADMIN DASHBOARD & WORKSPACE RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .page-shell-admin .admin-stat-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shell-admin .admin-dashboard-split {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .page-shell-admin .content.admin-content-workspace {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-shell-admin .admin-stat-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .page-shell-admin .admin-stat-pill-card {
+    padding: 14px 18px !important;
+  }
+
+  .admin-bar-wrap,
+  .admin-table-controls,
+  .admin-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .admin-search-box {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .admin-filter-select {
+    width: 100% !important;
+  }
+}
+
+/* Responsive Table Wrapper for Admins & Preferences */
+.admin-table-container,
+.table-responsive,
+.overflow-x-auto,
+.my-preferences-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table-container table,
+.admin-table,
+.summary-table {
+  min-width: 640px;
+}
+
+/* --------------------------------------------------------------------------
+   4. MODALS & DIALOGS RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .admin-modal,
+  .modal-dialog-content {
+    width: 95vw !important;
+    max-height: 90vh !important;
+    margin: auto !important;
+    border-radius: 14px !important;
+    overflow-y: auto !important;
+  }
+
+  .admin-modal form {
+    padding: 16px !important;
+  }
+
+  .admin-modal header {
+    padding: 16px !important;
+  }
+
+  .admin-modal footer {
+    padding: 14px 16px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. AUTHENTICATION & RECOVERY PAGES (LOGIN & RESET PASSWORD)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .auth-card,
+  .login-card,
+  .reset-card,
+  .password-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 18px !important;
+    border-radius: 12px !important;
+  }
+
+  .login-screen,
+  .reset-screen {
+    padding: 16px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. STUDENT OVERVIEW & CLUSTER PAGES
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .overview-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .academic-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .page-shell-overview .content {
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+
+  .cluster-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .specialization-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. TOUCH-TARGETS & ACCESSIBILITY COMFORTS
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  button,
+  .nav-item-btn,
+  .admin-action-btn,
+  .reset-action-pill,
+  select,
+  input {
+    min-height: 42px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PHONES: keep everything on screen and within reach
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .preference-subject-head {
+    flex-wrap: wrap !important;
+  }
+
+  .preference-subject-head > div {
+    flex: 1 1 100% !important;
+  }
+
+  .subject-selection-page .bucket-header-panel {
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+
+  .subject-selection-page .bucket-header-left {
+    flex: 1 1 100% !important;
+  }
+
+  .admin-table-container table {
+    min-width: 820px;
+  }
+
+  .subcomponent-tables {
+    padding: 12px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .subcomponent-table-wrap {
+    overflow-x: auto !important;
+  }
+
+  .table-caption {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+
+  .password-field input {
+    padding-right: 60px !important;
+    text-overflow: ellipsis;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TABLETS AND PHONES
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .admin-filter-bar .admin-search-box {
+    flex: 0 0 auto !important;
+    min-height: 44px !important;
+  }
+
+  .admin-filter-select {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .subject-selection-page .bucket-nav-item {
+    flex: 0 0 auto !important;
+    height: auto !important;
+  }
+}
+
+/* The table scrolls sideways rather than squeezing every cell. */
+@media (max-width: 1000px) {
+  .summary-table {
+    min-width: 920px;
+  }
+}
+
+.pref-cell-sec,
+.pref-cell-rank,
+.sub-chip-code,
+.sub-chip-rank {
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   STUDENT PORTAL PHASE 2 UX: MOBILE OVERFLOW & TOUCH TARGET REFINEMENTS
+   -------------------------------------------------------------------------- */
+.content {
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .content button,
+  .content select,
+  .content input[type="text"],
+  .content input[type="password"],
+  .content input[type="date"] {
+    min-height: 40px;
+  }
+
+  .directory-table-wrap,
+  .summary-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
