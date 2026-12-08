@@ -30,6 +30,11 @@ export function AuthProvider({ children }) {
     try {
       const data = await request("auth");
       if (signedIn.current) return;
+      // The backend answers { user: null } when there is no session: go to the sign-in page.
+      if (!data?.user) {
+        takeJustSignedIn();
+        return redirectToSignIn();
+      }
       open(data);
       // "/" has just signed this student in and opened this portal: show the guidelines once, as a sign-in here used to.
       if (takeJustSignedIn()) setShowGuidelines(true);
