@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+.cache/
+# Environment variables (only .env.example is tracked)
+.env*
+!.env.example
+*.env
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+# Never track data files
+*.xlsx
+*.xls
+*.csv
+*.tsv
+.data/
