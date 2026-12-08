@@ -1,0 +1,7 @@
+/* Y23-only screens and dialogs. Everything else comes from src/shared/styles. */
+@import "./cluster-selection.css";
+@import "./guidelines-modal.css";
+@import "./clean-popup-modal.css";
+@import "./modal-positioning.css";
+@import "./exam-results.css";
+@import "./dashboard-lists.css";

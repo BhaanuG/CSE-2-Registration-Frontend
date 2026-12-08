@@ -1,0 +1,173 @@
+/* Y24-only screens. Everything else comes from src/shared/styles. */
+
+/* from academic-overview.css */
+.overview-curriculum-section,
+.curriculum-status-section {
+  width: 100% !important;
+  margin-top: 20px !important;
+  padding: 22px 28px !important;
+  border: 1.5px solid #ebdcc5 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+  box-sizing: border-box !important;
+}
+.curriculum-status-section .section-title {
+  margin-bottom: 14px !important;
+}
+.curriculum-status-section .section-title h2 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #1c1917 !important;
+  margin: 0 !important;
+}
+.curriculum-kpis-grid,
+.curriculum-metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 16px !important;
+  margin-top: 14px !important;
+}
+.curriculum-metrics-grid .metric-box {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 16px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+.metric-box .metric-title {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #64748b !important;
+  margin-bottom: 6px !important;
+}
+.metric-box .metric-number {
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+}
+.counselor-panel {
+  border-top: 3.5px solid #2563eb !important;
+}
+.academic-grid dt,
+.counselor-panel dt,
+.counselor-grid dt {
+  font-size: 10.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #78716c !important;
+  font-weight: 700 !important;
+  margin-bottom: 3px !important;
+}
+.academic-grid dd,
+.counselor-panel dd,
+.counselor-grid dd {
+  font-size: 13.5px !important;
+  color: #1c1917 !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+.counselor-panel dl,
+.counselor-grid {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  margin: 0 !important;
+}
+.counselor-panel dl > div,
+.counselor-grid > div {
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #f5ede1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* from subject-selection.css */
+.subject-selection-page .bucket-header-meta,
+.preference-subject-head .bucket-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.subject-selection-page .bucket-code-pill,
+.preference-subject-head .bucket-code-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  background: #fefce8;
+  border: 1px solid #fde68a;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.subject-selection-page .bucket-type-tag,
+.preference-subject-head .bucket-type-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* from student-profile.css */
+.field-input.readonly,
+.field-input:disabled {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  opacity: 1 !important;
+  cursor: default;
+  font-weight: 600;
+}
+.security-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: var(--space-5);
+}
+
+/* from faculty-preferences.css */
+.selected-course-nav button b.completed {
+  color: #059669;
+}
+.selected-course-nav button b.pending {
+  color: #d97706;
+}
+.selected-course-nav button b.in-progress {
+  color: #2563eb;
+}
+
+/* from developer-page.css */
+@keyframes scrollCuePulse {
+  0%, 100% {
+    box-shadow: 0 6px 20px -2px rgba(37, 99, 235, 0.22), 0 0 0 4px rgba(37, 99, 235, 0.08);
+  }
+  50% {
+    box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.32), 0 0 0 7px rgba(37, 99, 235, 0.14);
+  }
+}
+
+/* from platform-responsive.css */
+@media (max-width: 640px) {
+.curriculum-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 640px) {
+.curriculum-metrics-grid .metric-box {
+    padding: 14px 8px !important;
+  }
+}

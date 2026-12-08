@@ -1,0 +1,3 @@
+/* Y24-only screens (the cluster screen and the curriculum/counselor overview differ in content from Y23). Everything else comes from src/shared/styles. */
+@import "./cluster-selection.css";
+@import "./screens.css";

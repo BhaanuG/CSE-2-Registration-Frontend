@@ -1,43 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600&display=swap");
 @import "tailwindcss";
-
-:root {
-  --institution-navy: #24344d;
-  --subject-navy: var(--institution-navy);
-  --subject-blue: #356ae6;
-  --subject-blue-secondary: #6b8fd6;
-  --subject-bg: #fdf8ee;
-  --subject-surface: #ffffff;
-  --subject-soft: #fbf3e2;
-  --subject-selected: #fef08a;
-  --subject-selected-text: #854d0e;
-  --subject-border: #f3eedf;
-  --subject-divider: #e9e3d0;
-  --subject-text: #263449;
-  --subject-muted: #66758a;
-  --subject-faint: #8995a5;
-  --ink: var(--subject-text);
-  --muted: var(--subject-muted);
-  --line: var(--subject-border);
-  --line-dark: var(--subject-divider);
-  --paper: var(--subject-surface);
-  --wash: var(--subject-bg);
-  --deep: var(--subject-navy);
-  --green: var(--subject-blue);
-  --pale: var(--subject-soft);
-  --gold: var(--subject-blue-secondary);
-  --success: var(--subject-blue);
-  --warning: var(--subject-muted);
-  --error: var(--subject-selected-text);
-  --motion-fast: 160ms;
-  --motion-standard: 220ms;
-  --motion-notice: 280ms;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: "DM Sans", sans-serif;
-  color: var(--ink);
-  background: var(--wash);
-  font-synthesis: none;
-}
+@import "./tokens.css";
 
 @layer base {
   body {
@@ -74,19 +37,9 @@
   }
 }
 
-/* No up/down scroll bars. Wide tables keep their sideways bar, the only hint that there is more. */
 * {
-  scrollbar-width: none;
-  scrollbar-color: #a9b5c3 transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 0;
-}
-
-.admin-table-container,
-.my-preferences-table-wrap {
   scrollbar-width: thin;
+  scrollbar-color: #a9b5c3 transparent;
 }
 
 .brand {
@@ -181,7 +134,6 @@
   border-radius: 50%;
   box-shadow:
     inset 0 0 0 45px rgba(254, 240, 138, 0.2),
-    inset 0 0 0 95px rgba(254, 240, 138, 0.16),
     0 0 0 80px rgba(254, 240, 138, 0.25),
     0 0 0 160px rgba(254, 240, 138, 0.15);
 }
@@ -313,17 +265,7 @@
 
 .mobile-brand {
   display: none;
-  margin-bottom: 32px;
-}
-
-@media (max-height: 760px) {
-  .login-panel {
-    padding-block: 24px;
-  }
-
-  .mobile-brand {
-    margin-bottom: 18px;
-  }
+  margin-bottom: 50px;
 }
 
 .login-form {
@@ -631,7 +573,7 @@ select:focus {
   padding-top: 18px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 14px;
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -951,14 +893,13 @@ select:focus-visible {
 }
 
 .nav-inner {
-  height: 48px;
+  height: 52px;
   max-width: 1480px;
   margin: auto;
   padding: 0 36px;
   display: flex;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: 12px;
+  justify-content: center;
+  gap: clamp(22px, 2.3vw, 38px);
   overflow-x: auto;
 }
 
@@ -968,7 +909,7 @@ select:focus-visible {
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   padding: 0 4px;
   transition: color var(--motion-fast) var(--motion-ease);
@@ -1021,13 +962,24 @@ footer span:last-child {
 }
 
 footer a {
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 700;
   text-decoration: none;
+  transition: all 150ms ease;
 }
 
 footer a:hover {
-  color: var(--green);
-  text-decoration: underline;
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #172554;
+  text-decoration: none;
 }
 
 .page-heading {
@@ -3741,13 +3693,13 @@ dd {
     display: none;
   }
 
-  .mobile-brand {
-    display: block;
-  }
-
   .login-panel {
     min-height: calc(100vh - 110px);
     padding: 30px 22px;
+  }
+
+  .mobile-brand {
+    display: block;
   }
 
   .password-card {
@@ -4068,9 +4020,6 @@ dd {
 }
 
 /* Next/Payload portal additions */
-:root {
-  --font-sans: var(--font-inter), Inter, sans-serif;
-}
 
 body {
   font-family: var(--font-sans);
@@ -4807,7 +4756,7 @@ body {
 }
 
 .admin-form-grid input:not([type=checkbox]),
-.admin-form-grid .portal-select-button,
+.admin-form-grid select,
 .admin-form-grid textarea {
   width: 100%;
   border: 1px solid #d8e0eb;
@@ -4817,7 +4766,7 @@ body {
 }
 
 .admin-form-grid input:focus,
-.admin-form-grid .portal-select-button:focus,
+.admin-form-grid select:focus,
 .admin-form-grid textarea:focus {
   outline: 2px solid #b8ccff;
   border-color: #356ae6
@@ -5682,23 +5631,6 @@ body {
 
 
 /* Zyndex-grade Design System Refinements */
-:root {
-  --surface-elevated: #ffffff;
-  --surface-subtle: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-focus: #3b82f6;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent-glow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-}
 
 button,
 a,
@@ -5719,80 +5651,6 @@ select:focus-visible {
 /* ==========================================================================
    GLOBAL DESIGN SYSTEM SPECIFICATION & REFINEMENTS
    ========================================================================== */
-:root {
-  /* Brand Foundations */
-  --brand-navy: #1e293b;
-  --brand-navy-light: #334155;
-  --brand-navy-dark: #0f172a;
-  --brand-blue: #2563eb;
-  --brand-blue-hover: #1d4ed8;
-  --brand-blue-subtle: #eff6ff;
-  --brand-blue-border: #bfdbfe;
-
-  /* Semantic Surfaces */
-  --surface-base: #fdf8ee;
-  --surface-card: #ffffff;
-  --surface-subtle: #fbf3e2;
-  --surface-muted: #f4ecdc;
-
-  /* Typography Colors */
-  --text-main: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-  --text-tertiary: #94a3b8;
-  --text-inverse: #ffffff;
-
-  /* Structural Borders */
-  --border-default: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-active: #3b82f6;
-
-  /* Typography Scale */
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-
-  /* Spacing Scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-
-  /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-full: 9999px;
-
-  /* Shadows and Elevations */
-  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-  --shadow-glow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-
-  /* Animation and Transition Standards */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
 
 /* Base resets & typography */
 html {
@@ -6010,8 +5868,7 @@ select:focus {
 }
 
 .login-panel {
-  min-height: calc(100vh - 44px) !important;
-  padding: 24px 48px !important;
+  padding: 60px 48px !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
@@ -6093,8 +5950,8 @@ select:focus {
    MODULAR PORTAL & PAGE STYLES
    ========================================================================== */
 @import "./portal-shell.css";
+@import "./select.css";
 @import "./academic-overview.css";
-@import "./cluster-selection.css";
 @import "./subject-selection.css";
 @import "./faculty-preferences.css";
 @import "./faculty-directory.css";
@@ -6110,78 +5967,12 @@ select:focus {
 @import "./developer-page.css";
 @import "./platform-responsive.css";
 
-/* Global Title Case enforcement across headings, labels, and badges */
-h1,
-h2,
-h3,
-dt,
-.eyebrow,
-.kicker,
-.status-stamp span,
-.assigned-batch span,
-.credit-meter span,
-.specialization-banner span,
-.specialization-banner strong,
-.metric-title,
-.developer-badge,
-.developer-details dt,
-.tier-badge,
-.subcomponent-tag,
-.tier-table th,
-.faculty-table th,
-.admin-table-wrap th {
-  text-transform: capitalize !important;
-}
-
-/* Hide scrollbars on Admin pages & popups while keeping scroll functionality */
-html.admin-no-scrollbar,
-html.admin-no-scrollbar body,
-html.admin-no-scrollbar *,
-html:has(.admin-shell),
-html:has(.admin-shell) body,
-.admin-shell,
-.admin-shell *,
-.admin-modal,
-.admin-modal *,
-.admin-drawer,
-.admin-drawer * {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-html.admin-no-scrollbar::-webkit-scrollbar,
-html.admin-no-scrollbar body::-webkit-scrollbar,
-html.admin-no-scrollbar *::-webkit-scrollbar,
-html:has(.admin-shell)::-webkit-scrollbar,
-html:has(.admin-shell) body::-webkit-scrollbar,
-.admin-shell::-webkit-scrollbar,
-.admin-shell *::-webkit-scrollbar,
-.admin-modal::-webkit-scrollbar,
-.admin-modal *::-webkit-scrollbar,
-.admin-drawer::-webkit-scrollbar,
-.admin-drawer *::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
 /* Responsive safeguards: prevent overlapping across mobile, tablet, and desktop */
-.portal-shell,
-.portal-main,
 .plain-section {
   max-width: 100%;
   box-sizing: border-box;
 }
 
-.admin-table-container,
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.admin-confirm-modal,
-.modal-card,
 .guidelines-modal {
   max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 24px);
@@ -6200,12 +5991,9 @@ html:has(.admin-shell) body::-webkit-scrollbar,
     padding: 16px !important;
     gap: 16px !important;
   }
-}
 
-@media (max-width: 768px) {
   .admin-records-header,
   .admin-filter-bar,
-  .portal-header-inner,
   .developer-reference-header {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -6216,17 +6004,17 @@ html:has(.admin-shell) body::-webkit-scrollbar,
     grid-template-columns: 1fr !important;
   }
 
-  .portal-nav,
   .admin-nav {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
   }
 
-  .portal-main,
   .admin-records-container,
   .developer-reference-page {
     padding-left: 12px !important;
     padding-right: 12px !important;
   }
 }
+/* Added in the unification: portal dropdowns, bulk import/export and the student login dialog inside admin screens. */
+@import "./admin-extras.css";
