@@ -1,0 +1,190 @@
+import { useState, useMemo } from "react";
+import PageHeading from "@/shared/PageHeading";
+import { findStudentById } from "../services/studentData";
+import { buckets } from "../services/academicData";
+import { getRegistration } from "../services/registrationService";
+
+export default function Overview({ studentId, goTo }) {
+  // Retrieve student record dynamically from database dataset
+  const student = useMemo(() => {
+    const record = findStudentById(studentId);
+    if (record) return record;
+    return {
+      name: "Student",
+      username: studentId || "",
+      universityEmail: `${studentId}@kluniversity.in`,
+      department: "CSE-2",
+      specialization: "",
+      program: "B.Tech",
+      yearOfStudy: "3rd Year",
+      cluster: "Cluster 2",
+      counselor: {
+        name: "—",
+        employeeId: "—",
+        designation: "—",
+        mobileNumber: "—",
+        email: "—",
+      },
+    };
+  }, [studentId]);
+
+  // Read actual student cluster state
+  const cluster = useMemo(() => student.cluster || "Cluster 2", [studentId, student]);
+  const selections = useMemo(() => {
+    return getRegistration(studentId).selections;
+  }, [studentId]);
+
+  // Compute curriculum stats
+  const selectedSubjectsList = useMemo(() => {
+    return buckets
+      .map((b) => b.subjects.find((s) => s.code === selections[b.id]))
+      .filter(Boolean);
+  }, [selections]);
+
+  const selectedCredits = useMemo(() => {
+    return selectedSubjectsList.reduce((sum, s) => sum + (s.credits || 0), 0);
+  }, [selectedSubjectsList]);
+
+  const totalBuckets = buckets.length || 8;
+  const totalSubjects = buckets.reduce((acc, b) => acc + (b.subjects?.length || 0), 0) || 10;
+  const electivesPending = Math.max(0, totalBuckets - selectedSubjectsList.length);
+
+  return (
+    <div className="overview-container">
+      <PageHeading
+        title="Academic Overview"
+        description="Official university profile, active cohort allocation, and academic registration progression status."
+      />
+
+      {/* Top Split Section */}
+      <div className="overview-grid">
+        {/* Left Column: Academic Enrollment Identity */}
+        <div className="overview-main-col">
+          <section className="plain-section academic-section">
+            <div className="section-title">
+              <h2>Academic Enrollment Identity</h2>
+            </div>
+
+            <dl className="data-grid academic-grid">
+              <div>
+                <dt>STUDENT NAME</dt>
+                <dd>{student.name}</dd>
+              </div>
+              <div>
+                <dt>UNIVERSITY ROLL NUMBER</dt>
+                <dd className="font-semibold text-slate-900">{student.username}</dd>
+              </div>
+              <div>
+                <dt>INSTITUTIONAL EMAIL</dt>
+                <dd>
+                  <a href={`mailto:${student.universityEmail}`} className="text-blue-600 hover:underline">
+                    {student.universityEmail}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>DEPARTMENT</dt>
+                <dd>CSE · Computer Science &amp; Engineering</dd>
+              </div>
+              <div>
+                <dt>ACADEMIC SPECIALIZATION</dt>
+                <dd>{student.specialization && student.specialization.trim() ? student.specialization : "—"}</dd>
+              </div>
+              <div>
+                <dt>COHORT CLUSTER</dt>
+                <dd>{cluster.replace("Cluster ", "Cluster-")}</dd>
+              </div>
+              <div>
+                <dt>STUDENT TYPE / TRACK</dt>
+                <dd>CRT (CSE-2)</dd>
+              </div>
+              <div>
+                <dt>GENDER</dt>
+                <dd>{student.gender || "Male"}</dd>
+              </div>
+              <div>
+                <dt>ADDON DEGREE TRACK</dt>
+                <dd>Specialization</dd>
+              </div>
+              <div>
+                <dt>CURRENT TERM LEVEL</dt>
+                <dd>Third Year · Semester 6 (2026–27 EVEN)</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        {/* Right Column: Academic Counseling Panel */}
+        <aside className="counselor-panel">
+          <div className="counselor-header-block">
+            <p className="eyebrow text-blue-600 font-semibold text-xs tracking-wider uppercase mb-1">
+              Academic Counseling
+            </p>
+            <h2 className="text-lg font-serif font-bold text-slate-900">
+              {student.counselor?.name || "Faculty Counselor"}
+            </h2>
+          </div>
+
+          <dl className="counselor-grid">
+            <div>
+              <dt>EMPLOYEE ID</dt>
+              <dd className="font-semibold">{student.counselor?.employeeId || "6934"}</dd>
+            </div>
+            <div>
+              <dt>DESIGNATION</dt>
+              <dd>{student.counselor?.designation || "Faculty Counselor"}</dd>
+            </div>
+            <div>
+              <dt>DEPARTMENT</dt>
+              <dd>Computer Science &amp; Engineering</dd>
+            </div>
+            <div>
+              <dt>CONTACT MOBILE</dt>
+              <dd className="text-slate-800">
+                {student.counselor?.mobileNumber || "+91 998XX XX644"}
+              </dd>
+            </div>
+            <div>
+              <dt>CONTACT EMAIL</dt>
+              <dd>
+                <a href={`mailto:${student.counselor?.email || "sabithakiran.ch@kluniversity.in"}`} className="text-blue-600 hover:underline">
+                  {student.counselor?.email || "sabithakiran.ch@kluniversity.in"}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      {/* Bottom Section: Prescribed Curriculum Status */}
+      <section className="curriculum-status-section">
+        <div className="section-title">
+          <h2>Prescribed Curriculum Status</h2>
+        </div>
+
+        <div className="curriculum-metrics-grid">
+          <div className="metric-box">
+            <span className="metric-title">CURRICULUM BUCKETS</span>
+            <span className="metric-number text-blue-600">{totalBuckets}</span>
+          </div>
+
+          <div className="metric-box">
+            <span className="metric-title">TOTAL SUBJECTS</span>
+            <span className="metric-number text-emerald-600">{totalSubjects}</span>
+          </div>
+
+          <div className="metric-box">
+            <span className="metric-title">PRESCRIBED CREDITS</span>
+            <span className="metric-number text-purple-600">{selectedCredits}</span>
+          </div>
+
+          <div className="metric-box">
+            <span className="metric-title">ELECTIVES PENDING</span>
+            <span className="metric-number text-emerald-600">{electivesPending}</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
