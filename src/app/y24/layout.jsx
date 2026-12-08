@@ -1,4 +1,5 @@
-import "@/years/y24/styles/styles.css"
+import "@/shared/styles/styles.css"
+import "@/years/y24/styles/year.css"
 import { makeSiteSettings } from "@/shared/make-site-settings"
 
 const title = makeSiteSettings.title ?? "KLEF Academic Registration Portal"

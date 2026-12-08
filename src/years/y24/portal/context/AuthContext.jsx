@@ -3,6 +3,7 @@ import { request } from "../services/request";
 import { hydrateStudent } from "../services/studentData";
 import { hydrateAcademicData } from "../services/academicData";
 import { HOME } from "../utils/routes";
+import { redirectToSignIn, takeJustSignedIn } from "@/shared/portal-paths";
 import { flushRegistration, hydrateRegistration } from "../services/registrationService";
 
 export const AuthContext = createContext(null);
@@ -23,14 +24,20 @@ export function AuthProvider({ children }) {
 
   const signedIn = useRef(false);
   const load = useCallback(async () => {
-    // Only the sign-in page can be shown before we know who this is.
+    // Students sign in at "/", not here. This address is only where that page sends them, so there is nothing to show before we know who this is.
     const onSignInPage = ["/y24", HOME].includes(window.location.pathname);
-    setStatus(onSignInPage ? "ready" : "loading");
+    setStatus("loading");
     try {
       const data = await request("auth");
-      if (!signedIn.current) open(data); // else the sign-in form was quicker than this check
-    } catch {
-      if (!onSignInPage) setStatus("error");
+      if (signedIn.current) return;
+      open(data);
+      // "/" has just signed this student in and opened this portal: show the guidelines once, as a sign-in here used to.
+      if (takeJustSignedIn()) setShowGuidelines(true);
+    } catch (err) {
+      takeJustSignedIn();
+      // No session: go to the sign-in page ("/", or the admin sign-in for admin pages) instead of an error screen.
+      if (onSignInPage || [401, 403].includes(err.status)) redirectToSignIn();
+      else setStatus("error");
     }
   }, [open]);
 

@@ -17,6 +17,8 @@ import { buckets } from "../services/academicData";
 import { getRegistration, getSaveError, subscribeToSaveError, updateRegistration } from "../services/registrationService";
 import { findStudentById, getStudentCluster } from "../services/studentData";
 import { HOME, portalPath, segmentPages } from "../utils/routes";
+import FullRedirect from "@/shared/FullRedirect";
+import { ADMIN_BASE } from "@/shared/portal-paths";
 
 function PortalRoute() {
   const navigate = useNavigate();
@@ -185,7 +187,7 @@ function PortalRoute() {
 
 function AdminRoute() {
   const { user } = useAuth();
-  return user?.role === "admin" ? <Admin /> : <Navigate to={HOME} replace />;
+  return user?.role === "admin" ? <Admin /> : <FullRedirect to={ADMIN_BASE} />;
 }
 
 function ScrollToTop() {
@@ -216,7 +218,7 @@ export function PortalRoutes() {
         <Route path="/y23/4-2/Developer/G-Bhaanu-Sai" element={<Developer />} />
 
         {/* Administrator portal */}
-        <Route path="/y23/4-2/Admin/G-Bhaanu-Sai/:pageName?" element={<AdminRoute />} />
+        <Route path={`${ADMIN_BASE}/y23/:pageName?`} element={<AdminRoute />} />
 
         {/* Deep routes for Subject Selection and Faculty Preferences */}
         <Route path="/y23/4-2/:studentId/:studentName/Student/Subject-Selection/:bucketNum/:bucketCode" element={<PortalRoute />} />

@@ -1,5 +1,8 @@
+import { adminConsolePath } from "@/shared/portal-paths";
+
 export const HOME = "/y23/4-2/GBS.php";
-export const ADMIN_HOME = "/y23/4-2/Admin/G-Bhaanu-Sai/Dashboard.php";
+// The admin console lives outside the student routes (see src/shared/portal-paths.js).
+export const ADMIN_HOME = adminConsolePath("y23");
 
 export const pageSegments = {
   overview: "Academic-Overview.php",

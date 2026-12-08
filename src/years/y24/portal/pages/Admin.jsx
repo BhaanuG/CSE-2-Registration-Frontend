@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import {
   BookOpen,
   Boxes,
@@ -27,7 +27,10 @@ import AdminResetPasswordPage from "./admin/ResetPasswordPage";
 import RecordModal from "./admin/RecordModal";
 import { useAuth } from "../hooks/useAuth";
 import { useAutoClear } from "@/shared/useAutoClear";
-import { HOME } from "../utils/routes";
+import { ADMIN_BASE, adminConsolePath } from "@/shared/portal-paths";
+import AdminYearSwitch from "@/shared/AdminYearSwitch";
+import FullRedirect from "@/shared/FullRedirect";
+import { signOutAdmin } from "@/shared/admin-session";
 import { request } from "../services/request";
 import {
   adminNavigation,
@@ -49,12 +52,15 @@ const iconMap = {
   "My-Profile": ShieldCheck,
 };
 
+// Admin pages: {admin base}/y24/<Page>
+const adminPath = (key) => adminConsolePath("y24", key);
+
 export default function Admin() {
   const { pageName = "Dashboard.php" } = useParams();
   const navigate = useNavigate();
   const cleanPageName = pageName.replace(/\.php$/i, "");
   const active = adminNavigation.some(([key]) => key === cleanPageName) ? cleanPageName : "Dashboard";
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const isAdmin = user?.role === "admin";
   const admin = user;
   const [data, setData] = useState({ students: [], faculty: [], buckets: [], courses: [], admins: [] });
@@ -147,7 +153,7 @@ export default function Admin() {
   };
 
   const handleQuickCreate = (targetResourceKey) => {
-    navigate(`/y24/3-2/Admin/G-Bhaanu-Sai/${targetResourceKey}.php`);
+    navigate(adminPath(targetResourceKey));
     setTimeout(() => {
       beginCreate(targetResourceKey);
     }, 50);
@@ -231,7 +237,7 @@ export default function Admin() {
     }
   };
 
-  if (!isAdmin) return <Navigate to={HOME} replace />;
+  if (!isAdmin) return <FullRedirect to={ADMIN_BASE} />;
 
   return (
     <div className="app-shell page-shell-admin">
@@ -256,6 +262,7 @@ export default function Admin() {
           </div>
 
           <div className="account-menu">
+            <AdminYearSwitch year="y24" page={active} />
             <div className="account-user-badge">
               <div className="account-avatar-sm">
                 <ShieldCheck size={15} />
@@ -266,7 +273,7 @@ export default function Admin() {
               </div>
             </div>
 
-            <button type="button" className="signout-button" onClick={signOut} title="Sign out" aria-label="Sign out">
+            <button type="button" className="signout-button" onClick={signOutAdmin} title="Sign out of admin console (Y23 and Y24)" aria-label="Sign out">
               <LogOut size={16} />
             </button>
           </div>
@@ -286,7 +293,7 @@ export default function Admin() {
                 className={`nav-item-btn ${isActive ? "active" : ""}`}
                 onClick={() => {
                   setMenuOpen(false);
-                  navigate(`/y24/3-2/Admin/G-Bhaanu-Sai/${key}.php`);
+                  navigate(adminPath(key));
                 }}
               >
                 <Icon size={16} className={isActive ? "text-blue-600" : "text-slate-400"} />
@@ -302,7 +309,7 @@ export default function Admin() {
           {active === "Dashboard" && (
             <AdminDashboard
               summary={data}
-              onNavigate={(key) => navigate(`/y24/3-2/Admin/G-Bhaanu-Sai/${key}.php`)}
+              onNavigate={(key) => navigate(adminPath(key))}
               onQuickCreate={handleQuickCreate}
               onImported={load}
               ownId={admin.username}

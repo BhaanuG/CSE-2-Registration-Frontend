@@ -15,6 +15,7 @@ import Admin from "../pages/Admin";
 import { getRegistration, getSaveError, subscribeToSaveError, updateRegistration } from "../services/registrationService";
 import { findStudentById } from "../services/studentData";
 import { HOME, portalPath, segmentPages, toTitleCase } from "../utils/routes";
+import { ADMIN_BASE } from "@/shared/portal-paths";
 import RegistrationGuidelinesModal from "../components/common/RegistrationGuidelinesModal";
 
 function PortalRoute() {
@@ -134,7 +135,7 @@ export function PortalRoutes() {
       <Routes>
         <Route path={HOME} element={<Login />} />
         <Route path="/y24/3-2/Developer/G-Bhaanu-Sai.php" element={<Developer />} />
-        <Route path="/y24/3-2/Admin/G-Bhaanu-Sai/:pageName?" element={<Admin />} />
+        <Route path={`${ADMIN_BASE}/y24/:pageName?`} element={<Admin />} />
         <Route path="/y24/3-2/:studentId/:studentName/:pageName" element={<PortalRoute />} />
         {/* Addresses used to start with /KLEF: bookmarks and saved pages still work. */}
         <Route path="/y24/KLEF/*" element={<WithoutPrefix />} />

@@ -1,5 +1,7 @@
+"use client";
+
 import { KeyRound, Phone, ExternalLink } from "lucide-react";
-import OverlayPortal from "./OverlayPortal";
+import { createPortal } from "react-dom";
 
 const SUPPORT_TEMPLATE = `Hi,
 
@@ -13,7 +15,7 @@ export default function PasswordSupportModal({ onClose }) {
   const whatsappUrl = `https://wa.me/918897402707?text=${encodeURIComponent(SUPPORT_TEMPLATE)}`;
 
   return (
-    <OverlayPortal>
+    createPortal(
       <div
         className="fixed inset-0 z-[1200] flex items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4"
         role="dialog"
@@ -93,6 +95,6 @@ export default function PasswordSupportModal({ onClose }) {
           </div>
         </div>
       </div>
-    </OverlayPortal>
+    , document.body)
   );
 }

@@ -1,4 +1,7 @@
+import { adminConsolePath } from "@/shared/portal-paths";
+
 export const HOME = "/y24/3-2/GBS.php";
+export const ADMIN_HOME = adminConsolePath("y24");
 
 export const pageSegments = {
   overview: "Academic-Overview.php",
