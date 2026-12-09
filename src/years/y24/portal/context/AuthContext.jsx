@@ -36,8 +36,11 @@ export function AuthProvider({ children }) {
         return redirectToSignIn();
       }
       open(data);
-      // "/" has just signed this student in and opened this portal: show the guidelines once, as a sign-in here used to.
-      if (takeJustSignedIn()) setShowGuidelines(true);
+      const justSignedIn = takeJustSignedIn();
+      // A student sees the guidelines until they agree to them once (the backend remembers that). A backend
+      // that does not report it yet: once after each sign-in, as before.
+      const agreed = data.guidelinesAgreed ?? !justSignedIn;
+      if (data.user.role === "student" && !agreed) setShowGuidelines(true);
     } catch (err) {
       takeJustSignedIn();
       // No session: go to the sign-in page ("/", or the admin sign-in for admin pages) instead of an error screen.
@@ -55,10 +58,14 @@ export function AuthProvider({ children }) {
       studentId: user?.username || null,
       user,
       showGuidelines,
-      dismissGuidelines: () => setShowGuidelines(false),
+      dismissGuidelines() {
+        setShowGuidelines(false);
+        // If this fails, the guidelines simply show again next time.
+        request("guidelines", { method: "POST" }).catch(() => {});
+      },
       signIn(data) {
         signedIn.current = true;
-        setShowGuidelines(true);
+        setShowGuidelines(data.user?.role === "student" && data.guidelinesAgreed !== true);
         open(data);
       },
       async signOut() {
